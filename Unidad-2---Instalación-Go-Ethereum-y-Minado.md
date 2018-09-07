@@ -1,0 +1,118 @@
+# Curso Blockchain
+
+## Pre requisitos
+Tener instalado Node.js >= 9
+
+## Instalar Go-Ethereum: 
+### Windows https://geth.ethereum.org/downloads/
+
+### Linux
+```bash
+sudo add-apt-repository -y ppa:ethereum/ethereum
+sudo apt-get install ethereum
+```
+
+### Mac
+```bash
+brew tap ethereum/ethereum
+brew install ethereum
+```
+Ver https://github.com/ethereum/go-ethereum/wiki/Installation-Instructions-for-Mac
+
+### Para testear
+```bash
+geth --version
+```
+
+## Configuración
+
+### Crea una carpeta con el nombre que quieras
+```bash 
+mkdir eth
+```
+
+### Creación del archivo genesis.json
+
+El archivo genesis.json sirve para indicar cuál nuestro bloque génesis o bloque inicial. Para crearlo hay que realizar los siguientes pasos en la terminal.
+
+```bash
+cd eth
+
+puppeth
+```
+Ingresarás en un modo de consola de puppeth, en el cual deberás elegir las siguientes opciones.
+
+```bash
+name: el que vos quieras.
+2. Configure new genesis
+1. Ethash - Proof of Work
+0x (no colocar nada aquí)
+0  (network)
+2. Manage existing genesis
+2. Export genesis configuration
+```
+
+En exportar, nombrar al archivo genesis.json. Si te equivocaste, podes renombrar el archivo con 
+```bash
+mv archivo.json genesis.json
+```
+Para ver que signfica cada parámetro, haz click [aquí](https://respuestas.me/q/Qu-significa-cada-par-metro-de-genesis-json-25227170970)
+
+#### Edición del archivo genesis.json para generar el concenso
+Es necesario definir con la comunidad un bloque inicial. Para ello, se debe generar un hash a partir de un texto en común. 
+Como prueba elegimos el texto **concenso**, luego generamos un hash SHA-256 con ese texto.
+```461675EECB0FA18FD92742747B73A67161534BD888E6C00D225436F2BBBAA8C1```
+
+Editamos el archivo genesis.json, en el campo extraData 0x{hash}.
+y agregamos:
+```json
+{
+  "extraData": "0x461675EECB0FA18FD92742747B73A67161534BD888E6C00D225436F2BBBAA8C1"
+}
+```
+
+### Creación del node1
+Siempre dentro de la carpeta **eth**.
+
+Vamos a crear un full node, que es aquél que posee toda la blockchain para verificar.
+Abrimos una terminal y la dividimos en dos pantallas.
+
+**En la terminal 1**
+```bash
+mkdir node1
+geth --datadir="./node1"  init "genesis.json"
+geth --datadir="./node1"  account new
+geth --rpc --rpcport 8545 --networkid 0 --datadir="./node1" --rpccorsdomain "*" --rpcaddr "0.0.0.0"
+```
+
+**En la terminal 2**
+```bash
+geth attach ipc:./node1/geth.ipc
+```
+Luego de ejecutar este comando, se ingresa a una consola. En esta consola se pueden ejecutar comando de web3, que es una libreria javascript para interactuar con la blockchain.
+
+```bash
+web3.eth.accounts
+```
+Muestra el array de cuentas
+```bash
+web3.eth.accounts[0]
+```
+Es la dirección de la cuenta del minero
+```bash
+web3.getBalance(web3.eth.accounts[0])
+```
+Es el dinero de la cuenta del minero
+
+### Empezar a minar
+```bash
+miner.start(1); admin.sleepBlocks(10); miner.stop()
+```
+Cuando el comando termine, la consola dirá **true**. Mientras podés revisar la terminal 1 donde se están ejecutando las verificaciones y las confirmaciones de los bloques.
+
+El minero (tu computadora) minará y luego como sos el único nodo que puede minar, seguro que encontrarás el hash con todos los ceros y cobrarás el premio.
+
+Para revisar tu balance, ejecuta:
+```
+web3.getBalance(web3.eth.accounts[0])
+```
