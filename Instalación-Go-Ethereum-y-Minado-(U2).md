@@ -71,6 +71,13 @@ y agregamos:
 }
 ```
 
+También es necesario cambiar el chainId por un número mayor a 0, como por ejemplo, el número 22
+```json
+"config": {
+    "chainId": 22
+}
+```
+
 ### Creación del node1
 Siempre dentro de la carpeta **eth**.
 
