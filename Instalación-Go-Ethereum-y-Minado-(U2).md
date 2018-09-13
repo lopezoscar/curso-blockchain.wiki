@@ -142,3 +142,27 @@ Si falla indicando que la cuenta está bloqueada, hay que desbloquearla.
 ```bash
 web3.personal.unlockAccount(web3.eth.accounts[0], "<PASSPHRASE>", 10000); 
 ```
+
+Una vez que se envió la transacción, esta no estará procesada hasta que el minero no mine. 
+Para ver las transacciones pendientes:
+```bash
+eth.pendingTransactions
+```
+```json
+[{
+    blockHash: null,
+    blockNumber: null,
+    from: "0x70812ee9a9c7bee2ca469572f0f0dc924f7b0f7b",
+    gas: 21000,
+    gasPrice: 18000000000,
+    hash: "0x54f51458b70421f1939f4640ed3f2335a1703dc6881ba9adfec4debcc0b2a498",
+    input: "0x",
+    nonce: 0,
+    r: "0x5879a47b31c0042f6211671005d81c31c47ee5c136d19ec03984fbb916aadc83",
+    s: "0xfdbe95f2dba5e8f38136f7df14e324c6bcc744dc36167c1830ef85bc8ee4c86",
+    to: "0xf2896b193f6f9548d1259d25d825bd4808be125f",
+    transactionIndex: 0,
+    v: "0x50",
+    value: 50000000000000000
+}]
+```
