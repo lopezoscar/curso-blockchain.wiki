@@ -170,4 +170,4 @@ Entonces ejecutar el siguiente comando para minar:
 ```bash
 miner.start(1); admin.sleepBlocks(10); miner.stop()
 ```
-Luego de que retorne true, si ejecutamos ```bash eth.pendingTransactions ``` vamos a poder ver un array vacío.
+Luego de que retorne true, si ejecutamos ```eth.pendingTransactions ``` vamos a poder ver un array vacío.
