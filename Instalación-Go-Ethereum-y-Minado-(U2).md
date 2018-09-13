@@ -148,7 +148,7 @@ Para ver las transacciones pendientes:
 ```bash
 eth.pendingTransactions
 ```
-```json
+```javascript
 [{
     blockHash: null,
     blockNumber: null,
