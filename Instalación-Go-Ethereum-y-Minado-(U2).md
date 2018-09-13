@@ -113,7 +113,7 @@ Es el dinero de la cuenta del minero
 
 ### Empezar a minar
 ```bash
-miner.start(1); admin.sleepBlocks(10); miner.stop()
+miner.start(1); admin.sleepBlocks(10); miner.stop() # usa un procesador minar.start(1)
 ```
 Cuando el comando termine, la consola dirá **true**. Mientras podés revisar la terminal 1 donde se están ejecutando las verificaciones y las confirmaciones de los bloques.
 
@@ -122,4 +122,23 @@ El minero (tu computadora) minará y luego como sos el único nodo que puede min
 Para revisar tu balance, ejecuta:
 ```
 web3.getBalance(web3.eth.accounts[0])
+```
+
+### Crear otra cuenta
+En la terminal, ejecutar el comando de web3, el cual pedirá un passphrase, este importante ya que lo utilizarás luego para realizar una transferencia.
+
+```bash
+web3.personal.newAccount()
+```
+
+### Enviar una transferencia
+
+Enviaremos 0.05 ether de la cuenta 0 del minero a la nueva cuenta. El gas es la comisión que recibe el minero por procesar la transacción.
+```bash
+web3.eth.sendTransaction({from:web3.eth.accounts[0], to:web3.eth.accounts[1], value: web3.toWei(0.05, "ether"), gas:21000});
+```
+
+Si falla indicando que la cuenta está bloqueada, hay que desbloquearla.
+```bash
+web3.personal.unlockAccount(web3.eth.accounts[0], "<PASSPHRASE>", 10000); 
 ```
