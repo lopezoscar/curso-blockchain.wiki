@@ -166,3 +166,7 @@ eth.pendingTransactions
     value: 50000000000000000
 }]
 ```
+Entonces ejecutar el siguiente comando para minar:
+```bash
+miner.start(1); admin.sleepBlocks(10); miner.stop()
+```
