@@ -1,7 +1,7 @@
 # Curso Blockchain
 
 ## Pre requisitos
-Tener instalado Node.js >= 9
+Tener instalado Node.js >= 8
 
 ## Instalar Go-Ethereum: 
 ### Windows https://geth.ethereum.org/downloads/
