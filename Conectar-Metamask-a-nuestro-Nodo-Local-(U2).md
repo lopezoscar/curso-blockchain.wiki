@@ -29,4 +29,6 @@ node export.js <TU_ADDRESS> <TU_PASSWORD>
 ```
 Una vez ejecutado, obtendrás la private key de la cuenta de tu nodo. Tendrás que importar la misma en Metamask
 [[https://github.com/lopezoscar/curso-blockchain/blob/master/wiki_images/metamask_import_1.png|alt=Metamask import 1]]
+Para importar tu clave, tendrás que ver el siguiente formulario:
+[[https://github.com/lopezoscar/curso-blockchain/blob/master/wiki_images/metamask_import_2.png|alt=Metamask import 2]]
 
