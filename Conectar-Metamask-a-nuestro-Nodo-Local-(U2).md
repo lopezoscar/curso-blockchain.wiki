@@ -27,5 +27,6 @@ Llamar por consola con node
 ```bash
 node export.js <TU_ADDRESS> <TU_PASSWORD>
 ```
-Una vez ejecutado, obtendras la private key de la cuenta de tu nodo. Tendrás que importar la misma en Metamask
+Una vez ejecutado, obtendrás la private key de la cuenta de tu nodo. Tendrás que importar la misma en Metamask
+[[https://github.com/lopezoscar/curso-blockchain/blob/master/wiki_images/metamask_import_1.png|alt=Metamask import 1]]
 
